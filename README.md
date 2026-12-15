@@ -1,53 +1,29 @@
-# Netflix-recommendation-system
 # Netflix Recommendation System
 
-Welcome to the Netflix Recommendation System project repository!
+MSc capstone: a **hybrid recommender** that combines what similar users liked with what a title is about.
 
-## Overview
+## Approach
+- **Collaborative filtering:** SVD matrix factorisation (Surprise library), evaluated with 5-fold cross-validation
+- **Content-based filtering:** TF-IDF on title metadata with cosine similarity
+- **Hybrid:** blends both, with fuzzy title matching so users can type an approximate name
 
-This repository contains the source code and resources for building a recommendation system tailored for the Netflix platform. The recommendation system leverages machine learning techniques, including collaborative filtering, content-based filtering, and hybrid approaches, to provide personalized movie recommendations to users.
+## Results
+SVD collaborative filtering: **average RMSE 0.87, MAE 0.70** over 5 folds.
 
-## Repository Structure
+## Files
+| File | Contents |
+|---|---|
+| `Cpstone notebook.ipynb` | Full analysis and models |
+| `final code.py` | Recommender as a script (`get_hybrid_recommendations`) |
+| `Literature review_Mangesh Patil.pdf` | Background research |
+| `RESULT AND ANALYSIS_Mangesh Patil.pdf` | Results write-up |
+| `PosterPresentation.pdf` | Project poster |
 
-- `data/`: Contains datasets used for training and testing the recommendation system.
-- `src/`: Contains the source code for implementing the recommendation algorithms.
-- `docs/`: Contains documentation, including research findings, methodologies, and references.
+## Run it
+```bash
+pip install pandas numpy scikit-learn scikit-surprise fuzzywuzzy tqdm
+python "final code.py"
+```
 
-## Usage
-
-To use or contribute to the recommendation system:
-
-1. Clone this repository to your local machine:
-
-    ```
-    git clone https://github.com/Mr-Patil/Netflix-recommendation-system.git
-    ```
-
-2. Navigate to the repository directory:
-
-    ```
-    cd Netflix-recommendation-system
-    ```
-
-3. Explore the `src/` directory to understand the implementation of recommendation algorithms.
-
-4. Check out the `data/` directory for sample datasets used in the recommendation system.
-
-5. Refer to the documentation in the `docs/` directory for research findings, methodologies, and references.
-
-## Contributing
-
-Contributions are welcome! If you have ideas for improvements, new features, or bug fixes, feel free to submit a pull request. Please adhere to the following guidelines:
-
-- Clearly describe the purpose of your contribution.
-- Ensure that your code follows the project's coding conventions.
-- Test your changes thoroughly before submitting a pull request.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contact
-
-For questions, feedback, or suggestions, please contact [your email address here].
-
+## Tools
+Python, Surprise, scikit-learn, pandas
